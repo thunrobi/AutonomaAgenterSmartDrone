@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-
 
 public class DroneController : MonoBehaviour
 {
@@ -9,66 +7,46 @@ public class DroneController : MonoBehaviour
     public float DownThrust = 9.1f;
     public float TurnAngle = 3;
 
-
     float backForth = 0;
     float leftRight = 0;
     float Thrust = 0;
-
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-
     void Update()
     {
         transform.rotation = Quaternion.Euler(backForth, 0, leftRight);
 
+        // defaultvärden (hover)
         Thrust = 9.82f;
         backForth = 0;
         leftRight = 0;
 
-
-        //Move drone up
-        if (Input.GetKey(KeyCode.W))
-        {
-            Thrust = UpThrust;
-        }
-
-        //Move drone down
-        if (Input.GetKey(KeyCode.S))
-        {
-            Thrust = DownThrust;
-        }
-
-        //Move drown left
-        if (Input.GetKey(KeyCode.LeftArrow))
-        {
-            leftRight = TurnAngle;
-        }
-
-        //Move drone right
-        if (Input.GetKey(KeyCode.RightArrow))
-        {
-            leftRight = -TurnAngle;
-        }
-
-        //Move drone forward
-        if (Input.GetKey(KeyCode.UpArrow))
-        {
-            backForth = TurnAngle;
-        }
-
-        //Move drone backwards
-        if (Input.GetKey(KeyCode.DownArrow))
-        {
-            backForth = -TurnAngle;
-        }
+        // tangentbordskontroller
+        if (Input.GetKey(KeyCode.W)) MoveUp();
+        if (Input.GetKey(KeyCode.S)) MoveDown();
+        if (Input.GetKey(KeyCode.LeftArrow)) MoveLeft();
+        if (Input.GetKey(KeyCode.RightArrow)) MoveRight();
+        if (Input.GetKey(KeyCode.UpArrow)) MoveForward();
+        if (Input.GetKey(KeyCode.DownArrow)) MoveBackward();
     }
 
     private void FixedUpdate()
     {
         rb.AddRelativeForce(0, Thrust, 0);
     }
+
+    // ====== Publika styrmetoder (anropas av Agenten också) ======
+    public void MoveUp()        => Thrust = UpThrust;
+    public void MoveDown()      => Thrust = DownThrust;
+    public void MoveForward()   => backForth = TurnAngle;
+    public void MoveBackward()  => backForth = -TurnAngle;
+    public void MoveLeft()      => leftRight = TurnAngle;
+    public void MoveRight()     => leftRight = -TurnAngle;
+
+    // Hover (stillastående thrust)
+    public void Hover()         => Thrust = 9.82f;
 }
