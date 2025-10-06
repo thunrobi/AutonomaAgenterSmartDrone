@@ -2,22 +2,31 @@
     "DroneBrain": {
         "checkpoints": [
             {
-                "steps": 228573,
-                "file_path": "results\\Stage4\\DroneBrain\\DroneBrain-228573.onnx",
-                "reward": -2.0358690128972134,
-                "creation_time": 1759393679.8938677,
+                "steps": 499991,
+                "file_path": "results\\Stage4\\DroneBrain\\DroneBrain-499991.onnx",
+                "reward": 14.285506256839685,
+                "creation_time": 1759740656.5517206,
                 "auxillary_file_paths": [
-                    "results\\Stage4\\DroneBrain\\DroneBrain-228573.pt"
+                    "results\\Stage4\\DroneBrain\\DroneBrain-499991.pt"
+                ]
+            },
+            {
+                "steps": 500167,
+                "file_path": "results\\Stage4\\DroneBrain\\DroneBrain-500167.onnx",
+                "reward": 14.281471392204022,
+                "creation_time": 1759740656.668383,
+                "auxillary_file_paths": [
+                    "results\\Stage4\\DroneBrain\\DroneBrain-500167.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 228573,
+            "steps": 500167,
             "file_path": "results\\Stage4\\DroneBrain.onnx",
-            "reward": -2.0358690128972134,
-            "creation_time": 1759393679.8938677,
+            "reward": 14.281471392204022,
+            "creation_time": 1759740656.668383,
             "auxillary_file_paths": [
-                "results\\Stage4\\DroneBrain\\DroneBrain-228573.pt"
+                "results\\Stage4\\DroneBrain\\DroneBrain-500167.pt"
             ]
         }
     },

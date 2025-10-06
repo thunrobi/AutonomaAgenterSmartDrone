@@ -2,22 +2,22 @@
     "DroneBrain": {
         "checkpoints": [
             {
-                "steps": 34543,
-                "file_path": "results\\Stage3\\DroneBrain\\DroneBrain-34543.onnx",
-                "reward": 0.9067760705947876,
-                "creation_time": 1759392594.4413583,
+                "steps": 288124,
+                "file_path": "results\\Stage3\\DroneBrain\\DroneBrain-288124.onnx",
+                "reward": null,
+                "creation_time": 1759740043.6449447,
                 "auxillary_file_paths": [
-                    "results\\Stage3\\DroneBrain\\DroneBrain-34543.pt"
+                    "results\\Stage3\\DroneBrain\\DroneBrain-288124.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 34543,
+            "steps": 288124,
             "file_path": "results\\Stage3\\DroneBrain.onnx",
-            "reward": 0.9067760705947876,
-            "creation_time": 1759392594.4413583,
+            "reward": null,
+            "creation_time": 1759740043.6449447,
             "auxillary_file_paths": [
-                "results\\Stage3\\DroneBrain\\DroneBrain-34543.pt"
+                "results\\Stage3\\DroneBrain\\DroneBrain-288124.pt"
             ]
         }
     },

@@ -40,12 +40,12 @@ behaviors:
     even_checkpoints: false
     max_steps: 500000
     time_horizon: 64
-    summary_freq: 50000
+    summary_freq: 5000
     threaded: false
     self_play: null
     behavioral_cloning: null
 env_settings:
-  env_path: SmartDrone.exe
+  env_path: null
   env_args: null
   base_port: 5005
   num_envs: 1
@@ -62,7 +62,7 @@ engine_settings:
   time_scale: 20.0
   target_frame_rate: -1
   capture_frame_rate: 60
-  no_graphics: true
+  no_graphics: false
   no_graphics_monitor: false
 environment_parameters: null
 checkpoint_settings:
