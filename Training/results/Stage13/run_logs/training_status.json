@@ -1,0 +1,29 @@
+{
+    "DroneBrain": {
+        "checkpoints": [
+            {
+                "steps": 174859,
+                "file_path": "results\\Stage13\\DroneBrain\\DroneBrain-174859.onnx",
+                "reward": null,
+                "creation_time": 1759748540.0277078,
+                "auxillary_file_paths": [
+                    "results\\Stage13\\DroneBrain\\DroneBrain-174859.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 174859,
+            "file_path": "results\\Stage13\\DroneBrain.onnx",
+            "reward": null,
+            "creation_time": 1759748540.0277078,
+            "auxillary_file_paths": [
+                "results\\Stage13\\DroneBrain\\DroneBrain-174859.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}
