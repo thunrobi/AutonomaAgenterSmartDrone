@@ -9,7 +9,8 @@ public class DroneController : MonoBehaviour
 
     float backForth = 0;
     float leftRight = 0;
-    float Thrust = 0;
+    float Thrust = 9.82f;
+
 
     void Start()
     {
@@ -18,6 +19,7 @@ public class DroneController : MonoBehaviour
 
     void Update()
     {
+
         transform.rotation = Quaternion.Euler(backForth, 0, leftRight);
 
         // defaultvärden (hover)
@@ -37,9 +39,10 @@ public class DroneController : MonoBehaviour
     private void FixedUpdate()
     {
         rb.AddRelativeForce(0, Thrust, 0);
+        transform.rotation = Quaternion.Euler(backForth, 0, leftRight);
     }
 
-    // ====== Publika styrmetoder (anropas av Agenten också) ======
+    // Publika styrmetoder som anropas av agenten
     public void MoveUp()        => Thrust = UpThrust;
     public void MoveDown()      => Thrust = DownThrust;
     public void MoveForward()   => backForth = TurnAngle;

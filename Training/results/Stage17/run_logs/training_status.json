@@ -18,13 +18,22 @@
                 "auxillary_file_paths": [
                     "results\\Stage17\\DroneBrain\\DroneBrain-500065.pt"
                 ]
+            },
+            {
+                "steps": 500065,
+                "file_path": "results\\Stage17\\DroneBrain\\DroneBrain-500065.onnx",
+                "reward": null,
+                "creation_time": 1760681051.0466483,
+                "auxillary_file_paths": [
+                    "results\\Stage17\\DroneBrain\\DroneBrain-500065.pt"
+                ]
             }
         ],
         "final_checkpoint": {
             "steps": 500065,
             "file_path": "results\\Stage17\\DroneBrain.onnx",
-            "reward": 5.598833046048074,
-            "creation_time": 1759749828.740149,
+            "reward": null,
+            "creation_time": 1760681051.0466483,
             "auxillary_file_paths": [
                 "results\\Stage17\\DroneBrain\\DroneBrain-500065.pt"
             ]

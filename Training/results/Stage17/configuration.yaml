@@ -35,7 +35,7 @@ behaviors:
           memory: null
           goal_conditioning_type: hyper
           deterministic: false
-    init_path: results\Stage16\DroneBrain\checkpoint.pt
+    init_path: null
     keep_checkpoints: 5
     even_checkpoints: false
     max_steps: 500000
@@ -67,9 +67,9 @@ engine_settings:
 environment_parameters: null
 checkpoint_settings:
   run_id: Stage17
-  initialize_from: Stage16
+  initialize_from: null
   load_model: false
-  resume: false
+  resume: true
   force: false
   train_model: false
   inference: false

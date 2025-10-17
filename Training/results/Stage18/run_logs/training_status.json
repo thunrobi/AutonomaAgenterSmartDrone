@@ -1,0 +1,38 @@
+{
+    "DroneBrain": {
+        "checkpoints": [
+            {
+                "steps": 499976,
+                "file_path": "results\\Stage18\\DroneBrain\\DroneBrain-499976.onnx",
+                "reward": 5.266732682497838,
+                "creation_time": 1760681444.3660102,
+                "auxillary_file_paths": [
+                    "results\\Stage18\\DroneBrain\\DroneBrain-499976.pt"
+                ]
+            },
+            {
+                "steps": 500040,
+                "file_path": "results\\Stage18\\DroneBrain\\DroneBrain-500040.onnx",
+                "reward": 5.266732682497838,
+                "creation_time": 1760681444.4007936,
+                "auxillary_file_paths": [
+                    "results\\Stage18\\DroneBrain\\DroneBrain-500040.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500040,
+            "file_path": "results\\Stage18\\DroneBrain.onnx",
+            "reward": 5.266732682497838,
+            "creation_time": 1760681444.4007936,
+            "auxillary_file_paths": [
+                "results\\Stage18\\DroneBrain\\DroneBrain-500040.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}
