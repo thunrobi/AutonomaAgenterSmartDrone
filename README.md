@@ -1,46 +1,66 @@
-# Drone Delivery Ab – Route Finding with A*
+# Autonomous Drone Landing – Unity ML-Agents
 
-A Java console application that finds the shortest delivery route between libraries in Helsinki using the A* pathfinding algorithm. Built as a school project simulating an autonomous drone delivery system.
+A Unity simulation where an autonomous drone agent is trained using reinforcement learning (ML-Agents) to navigate past an obstacle and land on a platform.
 
-## Features
+## What Was Achieved
 
-- **Graph of Helsinki libraries** – 15 nodes with predefined flight routes between them
-- **A* pathfinding** – finds the shortest route between any two libraries
-- **Geographic distance** – calculates straight-line (haversine) distance between nodes
-- **Sorted library listing** – sort alphabetically (A–Ö) or by latitude (North–South)
-- **Interactive UI** – input validation, per-leg distances, total route length, and loop for multiple searches
+Levels 1–5 were completed successfully. Level 6 was not implemented due to time constraints.
 
-## How to Run
+### Level 1
+The drone learns to take off from ground level and reach a landing platform placed directly above its starting position.
 
-1. Compile and run `Main.java`
-2. Choose sorting order for the library list
-3. Enter a start node and goal node using their 4-letter keys (e.g. `hank`, `arca`)
-4. The shortest route is printed with distances for each leg and the total
-5. Choose to run a new search or exit
+### Level 2
+The drone learns to fly to a platform placed at a fixed position that is offset both horizontally and vertically — it can no longer just rise straight up but must maneuver through the environment.
 
-## Example
+### Level 3
+Same as Level 2, but the platform is placed at a random position at the start of each episode, forcing the drone to generalize rather than memorize a fixed target.
 
-```
-Ange startnod: hank
-Ange slutnod: arca
-Geografiskt avstånd (fågelvägen): 4.07 km
-Kortaste rutten (4.48 km):
-1. [hank] Hankens bibliotek         0.00 km
-2. [oodi] Centrumbiblioteket Ode    0.87 km
-3. [berg] Berghälls bibliotek       1.37 km
-4. [vall] Vallgårds bibliotek       1.08 km
-5. [diak] Diaks bibliotek           0.80 km
-6. [arca] Arcadas bibliotek         0.36 km
-```
+### Level 4
+A wall/obstacle is introduced between the drone and the platform. The drone must learn to navigate around it since there is no longer a clear path to the target.
 
-## Project Structure
+### Level 5
+Builds on Level 4. The drone must now approach the platform specifically from above — touching it from the side or below does not count as a successful landing.
 
-- `Node` – represents a library with coordinates, neighbors, and A* values (f, g, h)
-- `Route` – contains start/goal nodes and runs the A* algorithm
-- `GraphData` – defines the graph (nodes and edges)
-- `Utils` – helper methods: distance calculation, node lookup, sorting
-- `UI` – handles all user interaction and output
+### Level 6 (not implemented)
+The drone would need to land on the platform and remain still for at least 5 seconds for the episode to count as complete.
+
+## Reward System
+
+| Event | Reward |
+|---|---|
+| Pass the obstacle (cube) | +1.0 |
+| Move closer to platform | +distance change × 0.1 |
+| Very close to platform | +0.05 |
+| Land on platform | +4.0 (episode ends) |
+| Flying away from platform | –0.0005 per step |
+| Collide with obstacle | –1.0 |
+| Fall below ground level | –1.0 (episode ends) |
+| Fly too far or too high | –0.5 |
+
+## Observations
+
+The agent receives 11 observations per step:
+
+- Relative position to platform (x, y, z)
+- Relative position to obstacle/cube (x, y, z)
+- Vertical difference to cube (y)
+- Drone velocity (x, y, z)
+- Has passed the cube (binary: 0 or 1)
+
+## Manual Controls
+
+The drone can also be controlled manually:
+
+- `W` / `S` – ascend / descend
+- `↑` / `↓` – fly forward / backward
+- `←` / `→` – fly left / right
+
+## Challenges
+
+- Observation size mismatches (`More observations made than vector observation size`) required adjustments to both code and Behavior Parameters settings.
+- The drone occasionally behaved differently during inference vs. training, resolved by ensuring the model file and settings matched exactly.
+- A soft/controlled landing was planned but cut due to time constraints.
 
 ## Work Distribution
 
-Both parts of the project were completed in full, covering all 7 assignment sections: Node class, graph listing, geographic distance, A* algorithm, UI/UX, sorting, and code style.
+All work was done together during scheduled coding sessions and independently outside of class.
